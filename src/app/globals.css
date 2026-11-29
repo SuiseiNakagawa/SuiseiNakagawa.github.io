@@ -24,7 +24,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #3A5F42;
+  outline: 2px solid #2D5C63;
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -134,7 +134,7 @@ body {
   display: block;
   width: 2rem;
   height: 2px;
-  background-color: #3A5F42;
+  background-color: #2D5C63;
   margin-top: 0.7rem;
 }
 
@@ -143,14 +143,14 @@ body {
 ───────────────────────────────────────────────────── */
 
 .link-accent {
-  color: #3A5F42;
+  color: #2D5C63;
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .link-accent:hover {
-  border-bottom-color: #3A5F42;
+  border-bottom-color: #2D5C63;
 }
 
 .icon-link {
@@ -166,7 +166,7 @@ body {
 }
 
 .icon-link:hover {
-  color: #3A5F42;
+  color: #2D5C63;
 }
 
 .icon-link-sm {
@@ -183,7 +183,7 @@ body {
 }
 
 .icon-link-sm:hover {
-  color: #3A5F42;
+  color: #2D5C63;
 }
 
 /* ─────────────────────────────────────────────────────
@@ -201,7 +201,7 @@ body {
 }
 
 .project-card:hover {
-  border-color: #3A5F42;
+  border-color: #2D5C63;
 }
 
 .entry-card {
@@ -213,7 +213,7 @@ body {
 
 .entry-card:hover {
   border-color: #B8CABC;
-  background-color: #FAFCFA;
+  background-color: #F9FBFB;
 }
 
 /* ─────────────────────────────────────────────────────
@@ -226,7 +226,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.03em;
   color: #4A6E52;
-  background-color: #EDF2EC;
+  background-color: #E7F0F0;
   padding: 0.18em 0.55em;
   border-radius: 2px;
   white-space: nowrap;
@@ -280,7 +280,7 @@ body {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background-color: #6B7F5C;
+  background-color: #557A7F;
   flex-shrink: 0;
   margin-top: 0.5em;
 }

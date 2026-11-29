@@ -10,9 +10,9 @@ module.exports = {
       colors: {
         cream: '#FAFAF7',
         accent: {
-          DEFAULT: '#3A5F42',
-          light: '#6B7F5C',
-          faint: '#EDF2EC',
+          DEFAULT: '#2D5C63',
+          light: '#557A7F',
+          faint: '#E7F0F0',
         },
         ink: {
           DEFAULT: '#1A1A1A',
@@ -22,7 +22,7 @@ module.exports = {
         },
         border: {
           DEFAULT: '#E0DDD6',
-          hover: '#3A5F42',
+          hover: '#2D5C63',
         },
       },
       fontFamily: {

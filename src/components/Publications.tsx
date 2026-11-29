@@ -10,10 +10,10 @@ interface Publication {
 
 const publications: Publication[] = [
   {
-    title: 'Event-based object detection in scenes with heterogeneous motion',
-    authors: ['Suisei Nakagawa', 'Ken Sakurada', 'Masaki Onishi', 'Ryuhei Hamaguchi'],
+    title: '[Title withheld while under review]',
+    authors: ['Suisei Nakagawa', 'et al.'],
     selfName: 'Suisei Nakagawa',
-    venue: 'Under review',
+    venue: 'Under review at CVPR 2027',
   },
 ]
 

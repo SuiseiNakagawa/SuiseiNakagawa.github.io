@@ -20,19 +20,19 @@ const sourceSans3 = Source_Sans_3({
 export const metadata: Metadata = {
   title: 'Suisei Nakagawa — Computer Vision & Deep Learning',
   description:
-    'Portfolio of Suisei Nakagawa, a machine learning student at Minerva University. Research interests include computer vision and deep learning.',
+    'Suisei Nakagawa, an undergraduate at Minerva University and research intern at AIST working on event-camera object detection.',
   keywords: ['computer vision', 'deep learning', 'machine learning', 'event cameras', 'Minerva University'],
   authors: [{ name: 'Suisei Nakagawa' }],
   openGraph: {
     title: 'Suisei Nakagawa — Computer Vision & Deep Learning',
-    description: 'Portfolio of Suisei Nakagawa: computer vision and deep learning.',
+    description: 'Suisei Nakagawa: event-based computer vision research.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary',
     title: 'Suisei Nakagawa — Computer Vision & Deep Learning',
-    description: 'Portfolio of Suisei Nakagawa: computer vision and deep learning.',
+    description: 'Suisei Nakagawa: event-based computer vision research.',
   },
   robots: {
     index: true,

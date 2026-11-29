@@ -11,21 +11,12 @@ const experiences: ExperienceItem[] = [
     role: 'Research Intern',
     dateRange: 'June 2026 – Present',
     bullets: [
-      'Conducting computer vision research on event cameras, working with asynchronous event-based visual data.',
-      'Developing extensions to existing event-based vision models.'
-    ]
+      'First author of a paper on event-camera object detection, currently under review, with Ken Sakurada (Kyoto University), Masaki Onishi, and Ryuhei Hamaguchi (AIST). This work is also my undergraduate thesis.',
+      'Identified the problem through a literature review: event-based detectors struggle in scenes where objects move at very different speeds, especially in quiet scenes such as traffic stopped at a red light, where little motion means few events.',
+      'Designed and formulated the method, implemented all of the code, and planned the experiments; the method helps most in these quiet scenes.',
+      'Rebuilt an existing event-based detection codebase (HMNet) into a new experiment platform that the project now runs on.',
+    ],
   },
-  {
-    organization: 'Universidad de Buenos Aires',
-    role: 'Research Assistant',
-    dateRange: 'October 2025 – June 2026',
-    bullets: [
-      'Conducted exploratory data analysis on large-scale categorical datasets to support probabilistic record linkage modeling.',
-      'Contributed to a first-author manuscript in preparation, including drafting and communicating methodological results.',
-      'Designed and ran simulation studies to validate model behavior and assess robustness under varying assumptions.',
-      'Evaluated model performance using interpretable accuracy metrics and likelihood-based diagnostics.'
-    ]
-  }
 ]
 
 export default function Experience() {

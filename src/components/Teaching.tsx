@@ -13,8 +13,7 @@ const teaching: TeachingItem[] = [
     dateRange: 'September 2024 – Present',
     courses: 'Formal Analyses (introductory mathematics and programming), Single and Multivariable Calculus, Modeling of Complex Systems, Machine Learning',
     bullets: [
-      'Support 150+ students in developing algorithmic and statistical reasoning through one-on-one debugging and structured written feedback.',
-      'Revised the machine learning course to incorporate recent developments in AI research.',
+      'Support 200+ students across five semesters in developing algorithmic and statistical reasoning through one-on-one debugging and structured written feedback.',
       'Designed Python assignments (NumPy, pandas) centered on reproducible data analysis and the interpretation of statistical results.',
       'Built automated test pipelines that check the correctness and robustness of students\u2019 data-processing code.',
     ],

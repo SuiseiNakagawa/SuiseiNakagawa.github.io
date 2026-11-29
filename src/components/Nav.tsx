@@ -4,11 +4,11 @@ import { useState, useEffect } from 'react'
 import { SHOW_PUBLICATIONS } from '@/config/features'
 
 const navLinks = [
-  { label: 'Education', href: '#education' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Teaching', href: '#teaching' },
+  { label: 'Research', href: '#experience' },
   ...(SHOW_PUBLICATIONS ? [{ label: 'Publications', href: '#publications' }] : []),
-  { label: 'Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
+  { label: 'Teaching', href: '#teaching' },
+  { label: 'Personal Projects', href: '#projects' },
 ]
 
 export default function Nav() {

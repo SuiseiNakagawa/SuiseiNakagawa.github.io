@@ -20,9 +20,9 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'Grading and Generating Climbing-Board Problems',
-    hook: 'Can a model tell how hard a Kilter Board climb is from its holds alone, and set new climbs at a grade you ask for?',
+    hook: 'Can a model grade a Kilter Board climb from its holds alone, and set new climbs at a requested grade?',
     approach:
-      'Using about 72,000 community-graded climbs on the Kilter Board Original, split by climb, I compared gradient boosting on hand-crafted geometry with a message-passing graph neural network in plain PyTorch: holds are nodes, holds within reach share an edge carrying the move, and each board position gets a learned embedding. The graph network grades 82% of unseen climbs within one V-grade, against 80% for boosting with target-encoded hold difficulty and 45% for an angle-only baseline, and its advantage is concentrated on V8 and above. A 2.1M-parameter GPT then writes new climbs hold by hold, conditioned on angle and grade, and the graph network grades them: 93% pass plausibility checks calibrated on real climbs (96% for real ones), none copy a training climb, and 68% land within one grade of the request, against 26% when the request is ignored. A small local app wraps both models, with a reach limit derived from the climber\u2019s wingspan.',
+      'Each of about 72,000 community-graded climbs becomes a graph: holds are nodes, and holds within reach share an edge carrying the move. A message-passing graph network grades 82% of unseen climbs within one V-grade (80% for gradient boosting, 45% for an angle-only baseline), with most of its edge at V8 and above. A 2.1M-parameter GPT then sets new climbs hold by hold; 68% land within one grade of the request, against 26% when the request is ignored.',
     diagramLabel: 'Grading and Generating Climbs',
     tags: ['PyTorch', 'Graph Neural Networks', 'Transformers', 'Generative Models'],
     imageSrc: '/kilter_climbs.png',
@@ -33,9 +33,9 @@ const projects: Project[] = [
   },
   {
     title: 'Surfacing Noteworthy Student Contributions in Seminar Recordings',
-    hook: 'Can the most substantive student contributions in a seminar be identified from conversational structure alone, without labeled data?',
+    hook: 'Can the most substantive contributions in a seminar be found from conversational structure alone, without labeled data?',
     approach:
-      'Frames contribution quality as unsupervised ranking over discussion turns. Turns are recovered from the classroom platform\u2019s speaker-activity log, transcribed on-device with Whisper, and paired with the prompt before and the response after. Utterances are embedded with a pretrained sentence encoder (all-MiniLM-L6-v2, trained contrastively on large-scale sentence pairs), and procedural talk is separated from substance by nearest-prototype classification against a small set of example utterances. The substance is scored on amount, focus, cosine relevance to the prompt, instructor uptake, and novelty, then combined by unweighted rank aggregation into a per-student ranking with the reasons shown. No model is trained on student data, and recordings never leave the machine.',
+      'Discussion turns are recovered from the classroom platform\u2019s speaker log and transcribed on-device with Whisper. A sentence encoder separates procedural talk from substance, which is scored on relevance to the prompt, instructor uptake, and novelty, then rank-aggregated into a per-student ranking with the reasons shown. No model is trained on student data, and recordings never leave the machine.',
     diagramLabel: 'Turn-level Pipeline',
     tags: ['Python', 'Whisper ASR', 'Sentence Transformers', 'Unsupervised Ranking'],
     imageSrc: '/forum_contributions.png',
@@ -45,56 +45,29 @@ const projects: Project[] = [
     },
   },
   {
-    title: 'ABIDE Classifier',
-    hook: 'Across matched ABIDE pipelines, how do matrix vs graph representations compare, and does parcellation choice (CC200 vs AAL) change ASD vs control performance?',
-    approach:
-      'Using ABIDE Preprocessed resting-state fMRI (n=1035), I implemented two structurally identical pipelines over the same connectivity signal: vectorized Fisher z functional-connectivity matrices and top-k PyTorch Geometric graphs. I compared CC200 (200 ROIs, 19,900 features) and AAL (116 ROIs, 6,670 features) under a strict site-holdout protocol (UM_1 + YALE, n=162 test) with 5-fold CV tuning on the remaining sites. Matrix models consistently outperformed graph models in both parcellations, and CC200 outperformed AAL across all models; best test ROC-AUC was Logistic Regression on CC200 (0.8006), with reduced performance on AAL (0.7452).',
-    diagramLabel: 'Model Comparison (ROC-AUC)',
-    tags: ['fMRI', 'PyTorch Geometric', 'Graph ML', 'ASD Classification'],
-    imageSrc: '/abide.png',
-    imageAlt: 'Graph representation sample from ABIDE Graph Classifier',
-    links: {
-      github: 'https://github.com/SuiseiNakagawa/abide-classifier',
-    },
-  },
-  {
-    title: 'Applied Bayesian Missing Persons Model (mispitools)',
-    hook: 'How can Bayesian evidence aggregation improve inference in missing persons search when integrating non-genetic and uncertain information sources?',
-    approach:
-      'Worked with an existing R-based Bayesian framework (mispitools) for incorporating non-genetic evidence in missing persons search. Conducted exploratory analysis on case-study data, validated model behavior through simulation-based checks, and contributed to a methods-focused write-up interpreting probabilistic outputs under varying assumptions.',
-    diagramLabel: 'App Icon',
-    tags: ['Bayesian Modeling', 'R', 'Applied Statistics', 'Probabilistic Inference'],
-    imageSrc: '/MispiIcon.png',
-    imageAlt: 'Bayesian inference workflow diagram for missing persons model',
-    links: {
-      github: 'https://github.com/MarsicoFL/mispitools',
-      demo: 'https://www.loom.com/share/460f99a92c024ebd9690293b9aa9a8fe',
-    },
-  },
-  {
-    title: 'Stylometric Drift Detection in Personal Writing',
-    hook: 'Can stylistic features of writing be used to detect distribution shifts in authorship over time?',
-    approach:
-      'Built a supervised classification pipeline to analyze stylistic differences in 50 personal academic documents written before and after Fall 2024. Extracted 12 stylometric features capturing lexical, structural, punctuation, and function-word usage, and trained Naive Bayes, Logistic Regression, and linear SVM models under stratified cross-validation. Models achieved ~55-58% cross-validation accuracy with consistent holdout performance, suggesting weak but detectable stylistic signal under limited data conditions.',
-    diagramLabel: 'Stylometric Feature Pipeline',
-    tags: ['NLP', 'Stylometry', 'Classification', 'Text Analysis'],
-    imageSrc: '/stylistic_drift.png',
-    imageAlt: 'Feature pipeline for stylometric drift detection across writing samples',
-    links: {
-      github: 'https://github.com/SuiseiNakagawa/stylistic-drift-analysis',
-    },
-  },
-  {
     title: 'Temporal Style Classification in Japanese Ceramics',
-    hook: 'Can neural networks learn deep stylistic distinctions across Japanese ceramic traditions from limited, imbalanced heritage data?',
+    hook: 'Can pretrained vision models tell Japanese ceramic periods apart from a small, imbalanced museum collection?',
     approach:
-      'Leveraging 1,915 ceramic objects from the Metropolitan Museum API (spanning ~12,000 years), I trained ResNet50, EfficientNet-B0, and ViT-B/16 models on a 5-class period classification task (ancient, medieval, momoyama, edo, meiji) with severe class imbalance. Using pretrained ImageNet features and class-weighted loss, baseline models achieved 73–76% validation accuracy. Pretrained features transferred well out of the box, while fine-tuning degraded performance; why remains an open question, and the project is currently paused.',
+      'Using 1,915 ceramic objects from the Metropolitan Museum API spanning about 12,000 years, I compared ResNet50, EfficientNet-B0, and ViT-B/16 on a five-period classification task with class-weighted loss. Pretrained ImageNet features reached 73\u201376% validation accuracy, and fine-tuning the full network did not improve on them at this data scale.',
     diagramLabel: 'Ceramic Period Classification',
     tags: ['Computer Vision', 'Transfer Learning', 'Art Analysis', 'Imbalanced Data'],
     imageSrc: '/pottery_img.png',
     imageAlt: 'Japanese ceramic period classification samples',
     links: {
       github: 'https://github.com/SuiseiNakagawa/japanese-pottery-classification',
+    },
+  },
+  {
+    title: 'ABIDE Classifier',
+    hook: 'For autism vs. control classification from resting-state fMRI, do graph representations beat plain connectivity matrices, and does the parcellation matter?',
+    approach:
+      'Two matched pipelines over the same ABIDE connectivity signal (n=1,035): vectorized functional-connectivity matrices and top-k PyTorch Geometric graphs, each on two parcellations (CC200 and AAL), tested on held-out sites. Matrix models beat graph models in both parcellations, and CC200 beat AAL throughout; the best test ROC-AUC was 0.80 (logistic regression on CC200).',
+    diagramLabel: 'Model Comparison (ROC-AUC)',
+    tags: ['fMRI', 'PyTorch Geometric', 'Graph ML', 'ASD Classification'],
+    imageSrc: '/abide.png',
+    imageAlt: 'Graph representation sample from ABIDE Graph Classifier',
+    links: {
+      github: 'https://github.com/SuiseiNakagawa/abide-classifier',
     },
   },
 ]
@@ -106,8 +79,9 @@ export default function Projects() {
 
         {/* Section heading */}
         <div className="mb-10 reveal">
-          <p className="t-meta text-accent mb-2">Projects</p>
-          <h2 className="t-section-heading section-heading-accent">Projects</h2>
+          <p className="t-meta text-accent mb-2">Personal Projects</p>
+          <h2 className="t-section-heading section-heading-accent">Personal Projects</h2>
+          <p className="t-small-body mt-4 max-w-[640px]">Things I built on my own time, for fun.</p>
         </div>
 
         {/* Grid */}

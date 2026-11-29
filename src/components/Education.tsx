@@ -34,7 +34,10 @@ export default function Education() {
                     Minerva University
                   </h3>
                   <p className="t-small-body mt-1">
-                    Bachelor of Science, Data Science and Statistics
+                    Bachelor of Science in Computational Sciences
+                  </p>
+                  <p className="t-label mt-0.5">
+                    Concentration in Data Science and Statistics
                   </p>
                 </div>
                 <span className="t-label whitespace-nowrap">

@@ -36,15 +36,12 @@ export default function Hero() {
 
             {/* Bio paragraph */}
             <p className="t-body max-w-[580px]">
-              I am an undergraduate student at Minerva University working on machine learning and
-              applied statistics. My research interests lie in deep learning and computer vision,
-              particularly for data beyond conventional formats.
-              I am currently interning at the National Institute of Advanced Industrial Science
-              and Technology (AIST) in Japan, where I am extending existing models for event cameras,
-              sensors that record asynchronous brightness changes rather than frames.
-              Previously, I worked with Universidad de Buenos Aires on
-              <a href="https://github.com/MarsicoFL/mispitools" className="link-accent" target="_blank" rel="noreferrer"> mispitools</a>, an R package that incorporates
-              non-genetic evidence into missing person searches under a Bayesian framework.
+              I am an undergraduate at Minerva University and a research intern at the National
+              Institute of Advanced Industrial Science and Technology (AIST) in Japan, where I work
+              on object detection with event cameras: sensors that report asynchronous per-pixel
+              brightness changes instead of frames. I am interested in machine learning for sensing
+              modalities beyond the standard camera, where data arrives sparse, irregular, and not
+              in a tidy tensor, and in how models should be built around sensors like these.
             </p>
 
             {/* Social links */}
@@ -79,7 +76,11 @@ export default function Hero() {
                 <BookOpen size={15} strokeWidth={1.75} />
                 <span>Google Scholar</span>
               </a> */}
-              <a href="mailto:suisei.nakagawa@uni.minerva.edu" className="icon-link" aria-label="Send email">
+              <a href="mailto:nakagawasuisei@gmail.com" className="icon-link" aria-label="Send email">
+                <Mail size={15} strokeWidth={1.75} />
+                <span>nakagawasuisei@gmail.com</span>
+              </a>
+              <a href="mailto:suisei.nakagawa@uni.minerva.edu" className="icon-link" aria-label="Send email to university address">
                 <Mail size={15} strokeWidth={1.75} />
                 <span>suisei.nakagawa@uni.minerva.edu</span>
               </a>

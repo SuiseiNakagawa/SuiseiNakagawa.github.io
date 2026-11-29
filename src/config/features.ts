@@ -1,1 +1,1 @@
-export const SHOW_PUBLICATIONS = false
+export const SHOW_PUBLICATIONS = true

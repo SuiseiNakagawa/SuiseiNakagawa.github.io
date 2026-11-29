@@ -16,10 +16,10 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Education />
         <Experience />
-        <Teaching />
         {SHOW_PUBLICATIONS && <Publications />}
+        <Education />
+        <Teaching />
         <Projects />
       </main>
       <Footer />

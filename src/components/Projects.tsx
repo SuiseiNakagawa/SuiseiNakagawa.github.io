@@ -19,6 +19,16 @@ interface Project {
 
 const projects: Project[] = [
   {
+    title: 'Outlining Related Work from My Paper Notes',
+    hook: 'Can a small local model sort the papers in my notes by approach, so a related-work outline falls out of a query, without an LLM?',
+    approach:
+      'My Obsidian vault holds 86 paper notes on event cameras, linked to 39 concept notes. Each note section is embedded with a 33M-parameter sentence encoder; a query retrieves papers by embedding, BM25, and shared concepts, and Ward clustering on their method embeddings splits them into approach groups named by the concepts each group shares, all in a localhost web app. Against how a published paper\u2019s related work groups 27 of the same papers, text embeddings alone score 0.32 ARI and adding the note links drops it to 0.15. A denoising autoencoder over the links did no better: it found 45% of held-out links in its top 3 suggestions, against 56% for per-concept logistic regression.',
+    diagramLabel: 'Query, Retrieve, Group',
+    tags: ['Python', 'Sentence Transformers', 'Clustering', 'Information Retrieval'],
+    imageSrc: '/paper_notes_grouping.png',
+    imageAlt: 'Left: paper notes linked to concept notes, a query retrieving papers, and the papers split into three approach groups. Right: bar charts showing text embeddings group papers better than text plus links or an autoencoder, and logistic regression recovers hidden links best',
+  },
+  {
     title: 'Grading and Generating Climbing-Board Problems',
     hook: 'Can a model grade a Kilter Board climb from its holds alone, and set new climbs at a requested grade?',
     approach:
